@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+<deploymentStatus>Deployed</deploymentStatus>
+<description>Org health-check findings. The Org Health Advisor agent grounds only on these records. Evidence_Type__c marks live vs modeled findings.</description>
+<label>Health Finding</label>
+<nameField><displayFormat>HF-{0000}</displayFormat><label>Finding Number</label><type>AutoNumber</type></nameField>
+<pluralLabel>Health Findings</pluralLabel>
+<sharingModel>Private</sharingModel>
+</CustomObject>

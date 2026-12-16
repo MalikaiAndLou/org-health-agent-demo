@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Evidence_Type__c</fullName><label>Evidence Type</label><required>true</required><type>Picklist</type><valueSet><valueSetDefinition><sorted>false</sorted><value><fullName>Live in org</fullName><default>false</default><label>Live in org</label></value><value><fullName>Modeled - disclosed</fullName><default>false</default><label>Modeled - disclosed</label></value></valueSetDefinition></valueSet></CustomField>
