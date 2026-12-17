@@ -1,0 +1,28 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "findingName" : {
+      "title" : "findingName",
+      "description" : "Input: the finding number the review is about, e.g. HF-0002. Supplied by the agent from the conversation.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "findingTitle" : {
+      "title" : "findingTitle",
+      "description" : "Input: the finding title, copied from the finding record by the agent.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "requesterAsk" : {
+      "title" : "requesterAsk",
+      "description" : "Input: what the requester asked for, in their words, so the reviewing admin has the context.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
