@@ -1,0 +1,14 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "includeFixed" : {
+      "title" : "includeFixed",
+      "description" : "Input: when true, the query also returns findings already marked Fixed. Default false: open findings only. Added because Agentforce Studio requires every action to declare at least one input.",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
