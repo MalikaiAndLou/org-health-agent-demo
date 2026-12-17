@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Staffed queue for agent escalation cases. The Org Health Advisor creates human-review cases here; an admin works them. Never route findings or escalations to DEMO_Unstaffed_Queue.</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Org Health Review</name>
+    <queueMembers>
+        <users>
+            <user>daniel.cadwell+healthagent.5ba1369ac232@agentforce.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>
