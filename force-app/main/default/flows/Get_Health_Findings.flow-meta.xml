@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Copies the open findings from Get Open Findings into the findingsOut output variable so the agent action can return them.</description>
+        <name>Assign_Findings_Output</name>
+        <label>Assign Findings Output</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>findingsOut</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Open_Findings</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+    </assignments>
+    <description>Agent action: returns all open Health Finding records (not Fixed) so the Org Health Advisor can answer questions grounded only in scan findings. Read-only; never creates, edits, or deletes.</description>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <environments>Default</environments>
+    <formulas>
+        <description>Filter value for Get Open Findings: excludes Fixed findings unless includeFixed is true.</description>
+        <name>Status_Exclusion</name>
+        <dataType>String</dataType>
+        <expression>IF({!includeFixed}, &quot;&quot;, &quot;Fixed&quot;)</expression>
+    </formulas>
+    <interviewLabel>Get Health Findings {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Get Health Findings</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Returns every Health Finding whose Status is not Fixed, sorted by finding number (Name) ascending. Read-only query; the agent&apos;s only window into the scan results.</description>
+        <name>Get_Open_Findings</name>
+        <label>Get Open Findings</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Findings_Output</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>Status_Exclusion</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Health_Finding__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Open_Findings</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Output: all open Health Finding records returned to the agent. Populated by the Assignment from Get Open Findings; the agent grounds every answer in these records and nothing else.</description>
+        <name>findingsOut</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Health_Finding__c</objectType>
+    </variables>
+    <variables>
+        <description>Input: when true, the query also returns findings already marked Fixed. Default false: open findings only. Added because Agentforce Studio requires every action to declare at least one input.</description>
+        <name>includeFixed</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+</Flow>
