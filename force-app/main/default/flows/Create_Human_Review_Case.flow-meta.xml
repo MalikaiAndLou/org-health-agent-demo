@@ -12,7 +12,7 @@
             <assignToReference>caseNumberOut</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Create_Review_Case</elementReference>
+                <elementReference>Get_Created_Case.CaseNumber</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -59,7 +59,7 @@
         <label>Create Review Case</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <assignRecordIdToReference>Get_Created_Case.Id</assignRecordIdToReference>
+        <assignRecordIdToReference>createdCaseId</assignRecordIdToReference>
         <connector>
             <targetReference>Get_Created_Case</targetReference>
         </connector>
@@ -110,7 +110,7 @@
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Create_Review_Case</elementReference>
+                <elementReference>createdCaseId</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -132,7 +132,7 @@
             <field>DeveloperName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Org Health Review</stringValue>
+                <stringValue>Org_Health_Review</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -154,6 +154,14 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Stores the ID of the Case created by the Create Review Case element, so Get Created Case can look the record back up and return its Case Number.</description>
+        <name>createdCaseId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <description>Input: the finding number the review is about, e.g. HF-0002. Supplied by the agent from the conversation.</description>
